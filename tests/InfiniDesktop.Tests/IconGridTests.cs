@@ -1,5 +1,6 @@
 using System.Linq;
 using InfiniDesktop.Canvas;
+using InfiniDesktop.Rendering;
 using Xunit;
 
 namespace InfiniDesktop.Tests
@@ -47,6 +48,23 @@ namespace InfiniDesktop.Tests
             Assert.Equal(LabelPlacement.Below, item.Placement);
             Assert.Equal(item, scene.HitTest(100 + 48, 100 + 48)); // the bigger square is hit-testable
             Assert.Equal(0, item.RequestedIconPixels);              // a new icon image will be fetched
+        }
+
+        /// <summary>0.5.1: an icon with its own picture kept its raw file name ("Budget.xlsx") when that picture was already loaded.</summary>
+        [Fact]
+        public void An_item_with_its_own_picture_asks_for_its_shell_name_once()
+        {
+            var item = new CanvasItem { Kind = CanvasItemKind.File, Name = "Budget.xlsx", CustomIcon = "a.png" };
+            Assert.True(CanvasRenderer.NeedsShellName(item));
+            item.RequestedIconPixels = 32;                          // asked
+            Assert.False(CanvasRenderer.NeedsShellName(item));
+            item.IconIndex = 7; item.RequestedIconPixels = 0;       // answered; a new size doesn't change the name
+            Assert.False(CanvasRenderer.NeedsShellName(item));
+            item.IconIndex = -1;                                    // renamed
+            Assert.True(CanvasRenderer.NeedsShellName(item));
+            item.Missing = true;
+            Assert.False(CanvasRenderer.NeedsShellName(item));
+            Assert.False(CanvasRenderer.NeedsShellName(new CanvasItem { Kind = CanvasItemKind.Plugin }));
         }
     }
 }

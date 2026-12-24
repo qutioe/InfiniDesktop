@@ -658,6 +658,7 @@ namespace InfiniDesktop.Rendering
                 {
                     var icon = new Rect(sx - size / 2, sy - size / 2, size, size);
                     var bitmap = item.CustomIcon != null ? CustomIconBitmap(rt, item.CustomIcon, (float)(CanvasScene.SmallIconSize * dpiScale)) : null; // its own picture here too (#38)
+                    if (bitmap != null && NeedsShellName(item)) GetIconBitmap(rt, item, dpiScale);
                     if (bitmap == null && (item.Kind == CanvasItemKind.File || item.Kind == CanvasItemKind.ShellFolder)) bitmap = GetIconBitmap(rt, item, dpiScale);
                     if (bitmap != null) rt.DrawBitmap(bitmap, new RawRectF(icon.X, icon.Y, icon.Right, icon.Bottom), 1f, BitmapInterpolationMode.Linear, null);
                     else { _brush.Color = ToColor(item.ColorArgb); rt.FillRectangle(icon, _brush); }
@@ -910,6 +911,7 @@ namespace InfiniDesktop.Rendering
             // Phase 7 A6: a virtual desktop's reference to a file that's gone is drawn faded.
             float alpha = item.Missing ? 0.35f : item.PendingDelete ? 0.3f : 1f; // and #9: waiting to be deleted
             var own = item.CustomIcon != null && !item.Missing ? CustomIconBitmap(rt, item.CustomIcon, s * dpiScale) : null; // backlog #38
+            if (own != null && NeedsShellName(item)) GetIconBitmap(rt, item, dpiScale);
             var bitmap = own == null && (item.Kind == CanvasItemKind.File || item.Kind == CanvasItemKind.ShellFolder) && !item.Missing ? GetIconBitmap(rt, item, dpiScale) : null;
             if (item.Kind == CanvasItemKind.Launcher) // Phase 37: its plugin's icon (faded: not here now)
             {
@@ -968,6 +970,13 @@ namespace InfiniDesktop.Rendering
                 rt.FillRectangle(card, _brush);
             }
         }
+
+        /// <summary>
+        /// 0.5.1: an item drawn with its own picture still has to ask for the shell's icon once: its name comes with it
+        /// (without the extension, when Windows hides those).
+        /// </summary>
+        internal static bool NeedsShellName(CanvasItem item) =>
+            (item.Kind == CanvasItemKind.File || item.Kind == CanvasItemKind.ShellFolder) && !item.Missing && item.IconIndex < 0 && item.RequestedIconPixels == 0;
 
         private ID2D1Bitmap GetIconBitmap(ID2D1RenderTarget rt, CanvasItem item, float dpiScale)
         {

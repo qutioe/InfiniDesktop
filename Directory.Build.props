@@ -5,8 +5,8 @@
     Change both lines together.
   -->
   <PropertyGroup>
-    <InfiniDesktopVersion>0.5.0</InfiniDesktopVersion>
-    <Version>0.5.0</Version>
+    <InfiniDesktopVersion>0.5.1</InfiniDesktopVersion>
+    <Version>0.5.1</Version>
     <!-- The project's page . Empty: no Website or Report a problem buttons. -->
     <InfiniDesktopRepository>https://github.com/qutioe/InfiniDesktop</InfiniDesktopRepository>
     <InformationalVersion>$(InfiniDesktopVersion)</InformationalVersion>

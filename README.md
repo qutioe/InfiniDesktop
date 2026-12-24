@@ -70,7 +70,7 @@ Dropping files into a folder, a well or another desktop does move or copy them, 
 
 **You need** Windows 10 or 11, 64-bit. Nothing else: it uses the .NET Framework 4.8 that Windows has.
 
-1. Download `InfiniDesktop-0.5.0.zip` from [Releases](https://github.com/qutioe/InfiniDesktop/releases) and unzip it somewhere permanent, such as
+1. Download the newest InfiniDesktop zip from [Releases](https://github.com/qutioe/InfiniDesktop/releases) and unzip it somewhere permanent, such as
    `C:\Apps\InfiniDesktop`.
 2. Run `InfiniDesktop.exe` (in `InfiniDesktop\net48`). It isn't signed, so Windows may warn you: *More info ▸ Run
    anyway*, if you trust it.
