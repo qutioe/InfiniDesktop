@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Bundled plugin: the window list (backlog #51): a computer's open windows; through InfiniDesktop Agent, a click
+       opens a VNC view of one of them. Builds into <app>\plugins\WindowList\ (copy it to the agent's plugins folder on the
+       other computer). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>WindowList</RootNamespace>
+    <AssemblyName>WindowList</AssemblyName>
+    <OutDir>$(MSBuildThisFileDirectory)..\..\bin\$(Configuration)\net48\plugins\WindowList\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\sdk\InfiniDesktop.PluginSdk\InfiniDesktop.PluginSdk.csproj" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Drawing" />
+    <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

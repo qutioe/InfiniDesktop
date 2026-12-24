@@ -1,0 +1,11 @@
+bin/
+obj/
+*.log
+.vs/
+*.user
+
+# Phase 41: SDK example builds
+sdk/cpp/examples/*/*.exe
+sdk/cpp/examples/*/*.obj
+__pycache__/
+/release/

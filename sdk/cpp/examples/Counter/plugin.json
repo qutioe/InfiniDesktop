@@ -1,0 +1,7 @@
+{
+  "id": "example.counter.cpp",
+  "name": "Counter (C++)",
+  "version": "1.0",
+  "executable": "Counter.exe",
+  "defaultWidth": 260, "defaultHeight": 200
+}

@@ -1,0 +1,12 @@
+{
+  "id": "infinidesktop.windowlist",
+  "name": "Window list",
+  "version": "1.0",
+  "executable": "WindowList.exe",
+  "icon": "icon.png",
+  "defaultWidth": 580,
+  "defaultHeight": 360,
+  "processPerInstance": false,
+  "keepAlive": false,
+  "titleBar": true
+}

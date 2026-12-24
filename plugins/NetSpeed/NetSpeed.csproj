@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Bundled plugin: a link speed test, meant to run on another computer through InfiniDesktop Agent (it measures the
+       route remote plugins take). Builds into <app>\plugins\NetSpeed\ next to InfiniDesktop.exe. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>NetSpeed</RootNamespace>
+    <AssemblyName>NetSpeed</AssemblyName>
+    <OutDir>$(MSBuildThisFileDirectory)..\..\bin\$(Configuration)\net48\plugins\NetSpeed\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\sdk\InfiniDesktop.PluginSdk\InfiniDesktop.PluginSdk.csproj" />
+    <Reference Include="System.Runtime.Serialization" />
+    <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

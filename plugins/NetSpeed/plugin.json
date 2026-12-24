@@ -1,0 +1,11 @@
+{
+  "id": "infinidesktop.netspeed",
+  "name": "Network speed",
+  "version": "1.0",
+  "executable": "NetSpeed.exe",
+  "icon": "icon.png",
+  "defaultWidth": 380,
+  "defaultHeight": 270,
+  "processPerInstance": false,
+  "keepAlive": false
+}

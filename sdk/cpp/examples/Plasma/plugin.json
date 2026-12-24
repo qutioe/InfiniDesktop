@@ -1,0 +1,7 @@
+{
+  "id": "example.plasma.cpp",
+  "name": "Plasma (C++)",
+  "version": "1.0",
+  "executable": "Plasma.exe",
+  "defaultWidth": 320, "defaultHeight": 200
+}

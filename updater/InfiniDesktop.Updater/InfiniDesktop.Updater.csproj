@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Phase 24: updates an InfiniDesktop folder from a package zip. Builds next to InfiniDesktop.exe. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>../../assets/icon/InfiniDesktop.ico</ApplicationIcon>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>InfiniDesktop.Updater</RootNamespace>
+    <AssemblyName>InfiniDesktop.Updater</AssemblyName>
+    <OutDir>$(MSBuildThisFileDirectory)..\..\bin\$(Configuration)\net48\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- 64-bit: a 32-bit process can't read the paths of 64-bit ones (InfiniDesktop and its plugins). -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+</Project>

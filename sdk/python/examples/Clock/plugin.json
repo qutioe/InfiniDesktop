@@ -1,0 +1,7 @@
+{
+  "id": "example.clock.python",
+  "name": "Clock (Python)",
+  "version": "1.0",
+  "executable": "clock.py",
+  "defaultWidth": 260, "defaultHeight": 120
+}

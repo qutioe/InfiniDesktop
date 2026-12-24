@@ -1,0 +1,76 @@
+# Using InfiniDesktop
+
+Everything it does, in detail. New here? Start with the [README](../README.md).
+
+- **The welcome card** comes with the first start and stays until you close it. Settings ▸ *Control panel* ▸ *Show the welcome card* brings it back.
+- **What it shows:** your Desktop folder by default, with the icons all users of the computer share (the Public Desktop,
+  where installers put shortcuts), as Windows' desktop does. Settings ▸ *Desktops* turns those off. Deleting or renaming one needs an administrator's OK; Windows asks.
+  - `--folder <path>` shows another folder.
+  - `--placeholders` shows a demo scene instead.
+  - Icon positions and the last view are saved in a hidden `.infinidesktop.json` inside the shown folder.
+- **Pan:** left-drag on blank canvas, and release while moving to fling.
+- **Icons:**
+  - Click to select; Ctrl-click toggles; click on blank space clears.
+  - Drag to move the selection (only the canvas position changes; files are never moved).
+  - Double-click opens the item.
+- **Select a group:** Shift+drag on blank canvas. Ctrl+Shift+drag adds to the selection.
+- **Keys** (after clicking the canvas): F2 rename · Del delete · Enter open · Alt+Enter properties · Ctrl+A / C / X / V · Esc.
+- **Navigate between folders**:
+  - Wheel forward over a folder icon enters it; wheel back over any icon goes up.
+  - Wheel over empty canvas cycles through sibling folders.
+  - Backspace or Alt+↑ goes up.
+  - Click an earlier segment of the breadcrumb at the top center to jump there.
+  - Back / forward through visited folders: Alt+← / Alt+→, the mouse side buttons, or ‹ › at the start of the breadcrumb.
+- **Zones**:
+  - Hover a zone to reveal its outline (if set to hover) and its collapse button. Click the button to collapse the zone into a bundle; click the bundle to expand it.
+  - Icons dropped into a grid zone snap to its grid.
+  - Right-click empty canvas → *Icons & zones* → *Edit zones* (or the tray menu, or `--edit-zones`) enters zone-edit mode:
+    - drag empty space to add a zone, drag a zone to move it, drag an edge to resize it;
+    - click a zone's chips to change its layout, outline or style; × deletes it;
+    - Shift+drag pans.
+- **Portals:** right-click a folder → *Open as portal* for a live window onto it. Drag its title bar to move it, use the grip to resize, ⤢ for fullscreen (Esc leaves), ✕ to close.
+- **Plugins**:
+  - Right-click empty canvas → *Add ▸* the plugin, or right-click a file → *Show on canvas with …*, or drop icons onto an instance.
+  - The first time a plugin is about to run, you're asked to allow it (again whenever its executable changes).
+  - Hover an instance for its frame: drag the bar to move, the corner to resize, 📌 to pin it to the screen, ✕ to close. Click into it to give it the keyboard (Esc gives it back); the wheel over it goes to it.
+  - Plugins inside portals work too. Instances are saved with their desktop, including what they show.
+  - Bundled plugins build into `bin\<config>\net48\plugins\`; your own go in `%LOCALAPPDATA%\InfiniDesktop\plugins\<name>\` with a `plugin.json`.
+- **Display**:
+  - *Show next desktop in background*: the folder the wheel would go to next appears behind this one, blurred, with parallax. Going there continues from what it showed.
+  - *Edge dots for off-screen icons*: a dot on the screen edge for each icon outside the view.
+  - *Fisheye (whole canvas)*: the middle 80% of the screen is normal; the rest of the canvas is squeezed into the border. Presses in the border pan. Drag an icon past the edge to carry it further.
+  - Saved in `%LOCALAPPDATA%\InfiniDesktop\settings.json` (also `ParallaxFactor` 0–1 and `FisheyeFocus` 0.3–0.95, on the control panel's Settings tab).
+- **Control panel**:
+  - **Win+Alt+Space** (or tray → *Control panel*, or double-click the tray icon) shows or hides it.
+  - Top row: Home, Back/Forward, Up, the display menu (with several monitors: which one's desktop it shows; pick another), the breadcrumb (its › buttons drop down that level's folders), then ☰ and ✕ (hide) at the right.
+  - ☰ opens a sheet over the page: display mode (Normal / Dots / Fisheye), background preview, Edit zones, where the panel goes. Pressing anywhere on the page closes it.
+  - Second row: this desktop's toolbar, with the Map / Desktops / Windows / Settings tabs at its right. ☆ *Save view* bookmarks the view; tap a bookmark to glide there, hold (or right-click) it to rename or delete it. ＋ adds a file, program or plugin button; you can also drop files onto the row. Many bookmarks wrap onto another line.
+  - **Map** tab: drag the view outline (or anywhere) to pan, tap elsewhere to glide there, tap a bookmark outline to go to it. The ⤢ toggle shows the whole canvas; *Draw* draws a new bookmark.
+  - **Desktops** tab: the top-level stack (drag the grips to reorder; Home stays first) and the folder tree. **Settings** tab: display values, the hotkey, plugin approvals.
+  - ☰ ▸ the dock button picks *Floating window*, *Dock to an edge* (reserves screen space like the taskbar) or *Fill this monitor*, remembered per monitor arrangement. With a second monitor it fills that monitor by default.
+  - While it's showing on another monitor (or docked beside the canvas), the canvas breadcrumb hides.
+  - Settings ▸ Control panel: how round its buttons are, the hints panel, and the notice when a window is closed.
+- **Monitors**: each has its own canvas, at its own scale. Settings ▸ Display turns any of them off (one stays on), and picks the edge of InfiniDesktop's taskbar on each.
+- **Windows' taskbar**: windows on the canvas have buttons there, with a live picture. Click one to go to its window (programs covering it are minimized), again to go back. Settings ▸ Display ▸ Windows' taskbar.
+- **Hints**: a small card at the right edge of the main monitor says what the mouse and keys do where the pointer is (an icon, a window's bar, a portal, the maps…). Its ✕ turns it off; Settings ▸ Control panel turns it back on.
+- **Without the control panel:** the canvas breadcrumb has a ⌂ Home button and a map button that opens a small map in the bottom-right corner (same use as the Map tab).
+- **Virtual desktops**:
+  - A desktop that gathers files from anywhere by reference; the files never move. Make one with right-click empty canvas → *Add* → *New virtual desktop here* (it lives in that folder as an icon), or with *New virtual desktop* on the control panel's Desktops tab (it joins the top-level stack).
+  - Add files: *Add to “…”* on an icon's menu, or drop icons onto the virtual desktop's icon, its Desktops-tab entry, or a portal of it. Delete removes only the reference.
+  - Rules (right-click its empty canvas → *This desktop* → *Rules for this desktop…*): folders to watch, name patterns, age, how many. A *new-files bin* shows files while they're new (until opened or dismissed, or for N days, or whichever comes first). A *New files* desktop watching Downloads is made for you.
+  - Zones on ordinary folders can have a rule too (zone-edit mode → *Rule…* chip): matching files of that folder move into the zone.
+  - New files carry an orange dot; right-click → *Dismiss* when you've seen one.
+- **Backgrounds**: right-click empty canvas → *This desktop* → *Background…* for this desktop, or the control panel's Settings tab for this desktop or the default of all desktops. A colour, a picture (copied into the app's own folder) or, for the default, your Windows wallpaper. The *moves with the canvas* slider goes from fixed to the screen (Fill / Fit / Stretch / Center) to scrolling with the icons (tiled or single); picture and grid have visibility sliders (0 % = off).
+- **Icons and zones**: an icon's menu has *Icon size* (Small … Jumbo) and *Change icon…*; the empty-canvas menu's *Icons & zones* has *Line up icons*, *Snap icons to grid* (per desktop) and, inside a zone, a *Zone* submenu with all its settings. Label glow and "wheel switches between top-level desktops" are on the control panel's Settings tab.
+- **Touch on the canvas:** tap = click (two taps open) · drag = pan, even starting on an icon · hold, then drag = move the icon · hold and lift = menu · two-finger swipe sideways = next/previous sibling · spread two fingers over a folder = enter it · pinch = up. Two-finger gestures read the touchscreen directly (Explorer's window covers the canvas, and Windows only turns the first finger into mouse input).
+- **Right-click an icon:** Windows' own menu for the selection (Open with, Cut/Copy, Delete, Properties, Send to, extensions…). Its **Rename** opens an edit box over the label.
+- **Right-click empty canvas:** the folder's New ▸ / Paste / Properties menu (new items appear where you clicked), plus InfiniDesktop's own groups: *Add*, *Icons & zones*, *Canvas view* (with *Hide Explorer's desktop icons*) and *This desktop*.
+- **A selection from several folders** (on a virtual desktop, or shared icons with your own) has a shorter menu: Open, Cut, Copy, Delete and Properties, and InfiniDesktop's own entries. Windows' menu only takes files of one folder.
+- Real Explorer desktop icons on top of the canvas keep working normally. Hiding them (above) changes no Windows setting, and they come back when the app exits.
+- **Stop from a script:** `InfiniDesktop.exe --stop` asks the running instance to exit cleanly (it saves layouts and restores Explorer's icons). A polite `taskkill` is *not* reliable: it only reaches whichever hidden window Windows treats as "main".
+- **Exit / re-attach:** right-click the InfiniDesktop icon in the notification area.
+- **Debug without the desktop hook:** `InfiniDesktop.exe --windowed`
+- **Remove its traces:** Settings ▸ *Starting* ▸ *Remove InfiniDesktop's traces…* (or `InfiniDesktop.exe --remove-traces`) shows what InfiniDesktop left on this computer: what it set up in Windows, its settings, and the arrangements in your folders. Tick what should go. Files go to the Recycle Bin.
+- **For a bug report:** *About InfiniDesktop* (the tray icon's menu) ▸ *Diagnostics…*. You see the text before you copy it, and InfiniDesktop sends nothing.
+- **Log:** `InfiniDesktop.log` next to the exe. It records the attach mode, re-hooks, and one line per pan or animation burst.
+- **Inspect the desktop window tree:** `powershell -ExecutionPolicy Bypass -File tools/probe-desktop.ps1 [-Spawn]`

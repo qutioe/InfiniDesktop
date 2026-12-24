@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- InfiniDesktop: the stack, simplified for 16-32 px (one desktop behind, a 2x2 grid on the front one). -->
+  <rect x="8" y="1" width="22" height="15" rx="3" fill="#4a5872"/>
+  <rect x="1.5" y="8.5" width="27" height="22" rx="4" fill="#141922" stroke="#9cc2ff" stroke-width="3"/>
+  <g fill="#9cc2ff"><rect x="6" y="13" width="7" height="6" rx="1.5"/><rect x="17" y="13" width="7" height="6" rx="1.5"/><rect x="6" y="22" width="7" height="5" rx="1.5"/></g>
+  <rect x="17" y="22" width="7" height="5" rx="1.5" fill="#f0c060"/>
+</svg>

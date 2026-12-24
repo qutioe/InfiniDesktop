@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Phase 30: measures DualTest in its own window or on the canvas (docs/phase30-dual-test.md). A console tool;
+       builds into <app>\tools\DualProbe\ next to InfiniDesktop.exe. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>DualProbe</RootNamespace>
+    <AssemblyName>DualProbe</AssemblyName>
+    <OutDir>$(MSBuildThisFileDirectory)..\..\bin\$(Configuration)\net48\tools\DualProbe\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D11" Version="2.4.2" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "id": "infinidesktop.dualtest",
+  "name": "DualTest",
+  "version": "1.0",
+  "executable": "DualTest.exe",
+  "icon": "icon.png",
+  "defaultWidth": 480,
+  "defaultHeight": 320,
+  "fileTypes": [],
+  "processPerInstance": false,
+  "keepAlive": false,
+  "titleBar": true
+}

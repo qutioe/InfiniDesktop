@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- InfiniDesktop Agent (Phase 12): runs on another computer, offers its plugins to InfiniDesktop over the network,
+       and starts them when asked. Builds into <app>\agent\ so it ships in the same folder. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>../../assets/icon/InfiniDesktop.ico</ApplicationIcon>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>InfiniDesktop.Agent</RootNamespace>
+    <AssemblyName>InfiniDesktop.Agent</AssemblyName>
+    <DefineConstants>$(DefineConstants);AGENT</DefineConstants>
+    <OutDir>$(MSBuildThisFileDirectory)..\..\bin\$(Configuration)\net48\agent\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../../assets/icon/InfiniDesktop.ico" LogicalName="InfiniDesktop.ico" />
+    <!-- Shared with InfiniDesktop: the plugin manifest format, first-run approval, logging. -->
+    <Compile Include="..\..\src\Log.cs" Link="Shared\Log.cs" />
+    <Compile Include="..\..\src\AppIcon.cs" Link="Shared\AppIcon.cs" />
+    <Compile Include="..\..\src\AppVersion.cs" Link="Shared\AppVersion.cs" />
+    <Compile Include="..\..\src\JsonFiles.cs" Link="Shared\JsonFiles.cs" />
+    <Compile Include="..\..\src\Plugins\PluginManifest.cs" Link="Shared\PluginManifest.cs" />
+    <Compile Include="..\..\src\Plugins\PluginTrust.cs" Link="Shared\PluginTrust.cs" />
+    <Compile Include="..\..\src\Shell\ShellShortcut.cs" Link="Shared\ShellShortcut.cs" />
+    <ProjectReference Include="..\..\sdk\InfiniDesktop.PluginSdk\InfiniDesktop.PluginSdk.csproj" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+</Project>

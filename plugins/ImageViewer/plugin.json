@@ -1,0 +1,13 @@
+{
+  "id": "infinidesktop.imageviewer",
+  "name": "Image viewer",
+  "version": "1.0",
+  "executable": "ImageViewer.exe",
+  "icon": "icon.png",
+  "defaultWidth": 360,
+  "defaultHeight": 260,
+  "fileTypes": [".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".ico"],
+  "processPerInstance": false,
+  "keepAlive": false,
+  "titleBar": true
+}

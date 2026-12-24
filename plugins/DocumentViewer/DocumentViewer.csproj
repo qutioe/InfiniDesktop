@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Bundled plugin (Phase 22, backlog #44+45): the Document viewer (text, Markdown, PDF), replacing the Text viewer.
+       Builds into <app>\plugins\DocumentViewer\ next to InfiniDesktop.exe. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>DocumentViewer</RootNamespace>
+    <AssemblyName>DocumentViewer</AssemblyName>
+    <OutDir>$(MSBuildThisFileDirectory)..\..\bin\$(Configuration)\net48\plugins\DocumentViewer\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\sdk\InfiniDesktop.PluginSdk\InfiniDesktop.PluginSdk.csproj" />
+    <!-- Markdown parsing (BSD-2-Clause). -->
+    <PackageReference Include="Markdig" Version="0.33.0" />
+    <!-- Windows' built-in PDF renderer (Windows.Data.Pdf), reached from .NET Framework through the WinRT contracts. -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" />
+    <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

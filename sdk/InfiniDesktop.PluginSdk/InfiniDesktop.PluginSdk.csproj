@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The plugin protocol, transports and plugin base class, shared by the host and plugins (Phase 5, decision B4).
+       The protocol itself is language-neutral: docs/plugin-protocol.md. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>InfiniDesktop.PluginSdk</RootNamespace>
+    <AssemblyName>InfiniDesktop.PluginSdk</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks> <!-- Phase 25: shared pictures map memory -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Net.Http" />
+    <InternalsVisibleTo Include="InfiniDesktop.Tests" />
+  </ItemGroup>
+
+</Project>

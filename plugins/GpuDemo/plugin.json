@@ -1,0 +1,12 @@
+{
+  "id": "infinidesktop.gpudemo",
+  "name": "GPU demo",
+  "version": "1.0",
+  "executable": "GpuDemo.exe",
+  "icon": "icon.png",
+  "defaultWidth": 360,
+  "defaultHeight": 260,
+  "fileTypes": [],
+  "processPerInstance": false,
+  "keepAlive": false
+}

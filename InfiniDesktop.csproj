@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>assets/icon/InfiniDesktop.ico</ApplicationIcon>
+    <!-- net48 keeps the Windows 7 SP1 door open (see DECISIONS.md). -->
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace>InfiniDesktop</RootNamespace>
+    <AssemblyName>InfiniDesktop</AssemblyName>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;tools/**;sdk/**;plugins/**;agent/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="assets/icon/InfiniDesktop.ico" LogicalName="InfiniDesktop.ico" />
+    <Compile Include="src\**\*.cs" />
+    <InternalsVisibleTo Include="InfiniDesktop.Tests" />
+    <ProjectReference Include="sdk\InfiniDesktop.PluginSdk\InfiniDesktop.PluginSdk.csproj" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Vortice 2.x is the last line that ships a netstandard2.0 build usable from net48. -->
+    <PackageReference Include="Vortice.Direct2D1" Version="2.4.2" />
+    <PackageReference Include="Vortice.Direct3D11" Version="2.4.2" />
+    <PackageReference Include="Vortice.Direct3D9" Version="2.4.2" />
+    <!-- Phase 23 (#12): Windows.Graphics.Capture for live window pictures, reached from .NET Framework through the WinRT
+         contracts (26100: IsBorderRequired and MinUpdateInterval). -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.26100.7627" />
+  </ItemGroup>
+
+</Project>

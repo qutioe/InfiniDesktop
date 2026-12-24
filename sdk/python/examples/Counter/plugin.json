@@ -1,0 +1,7 @@
+{
+  "id": "example.counter.python",
+  "name": "Counter (Python)",
+  "version": "1.0",
+  "executable": "counter.py",
+  "defaultWidth": 260, "defaultHeight": 200
+}

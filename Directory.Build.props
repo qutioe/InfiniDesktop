@@ -1,0 +1,24 @@
+<Project>
+  <!--
+    The version every InfiniDesktop program reports (app, agent, updater, plugins, SDK): About box, log, file properties.
+    A number since the first release (0.5.0); before that it was the development phase ("Phase 44").
+    Change both lines together.
+  -->
+  <PropertyGroup>
+    <InfiniDesktopVersion>0.5.0</InfiniDesktopVersion>
+    <Version>0.5.0</Version>
+    <!-- The project's page . Empty: no Website or Report a problem buttons. -->
+    <InfiniDesktopRepository>https://github.com/qutioe/InfiniDesktop</InfiniDesktopRepository>
+    <InformationalVersion>$(InfiniDesktopVersion)</InformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>BuildDate</_Parameter1>
+      <_Parameter2>$([System.DateTime]::Now.ToString("yyyy-MM-dd HH:mm"))</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(InfiniDesktopRepository)' != ''">
+      <_Parameter1>Repository</_Parameter1>
+      <_Parameter2>$(InfiniDesktopRepository)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

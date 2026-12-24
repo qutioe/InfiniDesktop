@@ -1,0 +1,7 @@
+{
+  "id": "example.clock.cpp",
+  "name": "Clock (C++)",
+  "version": "1.0",
+  "executable": "Clock.exe",
+  "defaultWidth": 260, "defaultHeight": 120
+}

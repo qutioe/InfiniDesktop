@@ -1,0 +1,14 @@
+{
+  "id": "infinidesktop.vnc",
+  "name": "VNC viewer",
+  "version": "1.0",
+  "executable": "VncViewer.exe",
+  "icon": "icon.png",
+  "defaultWidth": 800,
+  "defaultHeight": 520,
+  "processPerInstance": true,
+  "keepAlive": false,
+  "titleBar": true,
+  "rightClick": true,
+  "allKeys": true
+}

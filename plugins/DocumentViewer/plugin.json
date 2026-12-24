@@ -1,0 +1,13 @@
+{
+  "id": "infinidesktop.documentviewer",
+  "name": "Document viewer",
+  "version": "1.0",
+  "executable": "DocumentViewer.exe",
+  "icon": "icon.png",
+  "defaultWidth": 460,
+  "defaultHeight": 560,
+  "fileTypes": [".pdf", ".md", ".markdown", ".txt", ".log", ".csv", ".json", ".xml", ".ini", ".cfg", ".yaml", ".yml", ".cs", ".ps1", ".bat", ".cmd", ".py", ".js", ".html", ".css"],
+  "processPerInstance": false,
+  "keepAlive": false,
+  "titleBar": true
+}
